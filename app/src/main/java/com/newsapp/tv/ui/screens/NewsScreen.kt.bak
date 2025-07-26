@@ -1,0 +1,109 @@
+package com.newsapp.tv.ui.screens
+
+import androidx.compose.animation.*
+import androidx.compose.animation.core.*
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.tv.material3.ExperimentalTvMaterial3Api
+import androidx.tv.material3.Text
+import com.newsapp.tv.data.model.NewsCategory
+import com.newsapp.tv.ui.NewsUiState
+import kotlinx.coroutines.delay
+import kotlin.random.Random
+
+@OptIn(ExperimentalTvMaterial3Api::class, ExperimentalAnimationApi::class)
+@Composable
+fun NewsScreen(
+    uiState: NewsUiState,
+    onNextNews: () -> Unit,
+    onPreviousNews: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val backgroundColor by animateColorAsState(
+        targetValue = generateRandomColor(uiState.currentNews?.category),
+        animationSpec = tween(1000),
+        label = "backgroundColor"
+    )
+
+    Box(
+        modifier = modifier
+            .fillMaxSize()
+            .background(backgroundColor)
+            .animateContentSize(),
+        contentAlignment = Alignment.Center
+    ) {
+        // News content
+        Column(
+            modifier = Modifier
+                .fillMaxWidth(0.8f)
+                .padding(32.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            AnimatedContent(
+                targetState = uiState.currentNews,
+                transitionSpec = {
+                    slideInHorizontally { width -> width } + fadeIn() with
+                    slideOutHorizontally { width -> -width } + fadeOut()
+                },
+                label = "newsContent"
+            ) { news ->
+                if (news != null) {
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.Center
+                    ) {
+                        Text(
+                            text = news.title,
+                            fontSize = 48.sp,
+                            textAlign = TextAlign.Center,
+                            modifier = Modifier.padding(bottom = 16.dp)
+                        )
+                        
+                        news.description?.let { description ->
+                            Text(
+                                text = description,
+                                fontSize = 24.sp,
+                                textAlign = TextAlign.Center,
+                                modifier = Modifier.padding(top = 8.dp)
+                            )
+                        }
+                    }
+                } else {
+                    Text(
+                        text = "No news available",
+                        fontSize = 32.sp,
+                        textAlign = TextAlign.Center
+                    )
+                }
+            }
+        }
+    }
+
+    // Auto-advance news if not paused
+    LaunchedEffect(uiState.currentNews, uiState.isAnimationPaused) {
+        if (!uiState.isAnimationPaused && uiState.currentNews != null) {
+            delay(5000) // 5 seconds refresh
+            onNextNews()
+        }
+    }
+}
+
+@Suppress("DEPRECATION")
+private fun generateRandomColor(category: NewsCategory?): Color {
+    return when (category) {
+        NewsCategory.TOP_NEWS -> Color(0xFF4CAF50)
+        NewsCategory.TECH -> Color(0xFF2196F3)
+        NewsCategory.SPORTS -> Color(0xFF4CAF50)
+        NewsCategory.POLITICS -> Color(0xFFF44336)
+        NewsCategory.BUSINESS -> Color(0xFFFF9800)
+        NewsCategory.ENTERTAINMENT -> Color(0xFF9C27B0)
+        null -> Color(Random.nextFloat(), Random.nextFloat(), Random.nextFloat(), 1f)
+    }
+}
