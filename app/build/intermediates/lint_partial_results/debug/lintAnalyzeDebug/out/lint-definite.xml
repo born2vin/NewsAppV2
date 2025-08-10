@@ -1,0 +1,357 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.5.0" type="incidents">
+
+    <incident
+        id="DiscouragedApi"
+        severity="warning"
+        message="Should not restrict activity to fixed orientation. This may not be suitable for different form factors, causing the app to be letterboxed.">
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*manifest*0}"
+            line="26"
+            column="13"
+            startOffset="894"
+            endLine="26"
+            endColumn="50"
+            endOffset="931"/>
+    </incident>
+
+    <incident
+        id="OldTargetApi"
+        severity="warning"
+        message="Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the `android.os.Build.VERSION_CODES` javadoc for details.">
+        <fix-replace
+            description="Update targetSdkVersion to 36"
+            oldString="34"
+            replacement="36"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="17"
+            column="9"
+            startOffset="319"
+            endLine="17"
+            endColumn="23"
+            endOffset="333"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.core:core-ktx than 1.12.0 is available: 1.16.0">
+        <fix-replace
+            description="Change to 1.16.0"
+            family="Update versions"
+            oldString="1.12.0"
+            replacement="1.16.0"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="121"
+            column="20"
+            startOffset="3410"
+            endLine="121"
+            endColumn="51"
+            endOffset="3441"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.7.0 is available: 2.9.2">
+        <fix-replace
+            description="Change to 2.9.2"
+            family="Update versions"
+            oldString="2.7.0"
+            replacement="2.9.2"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="122"
+            column="20"
+            startOffset="3462"
+            endLine="122"
+            endColumn="68"
+            endOffset="3510"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.activity:activity-compose than 1.8.2 is available: 1.10.1">
+        <fix-replace
+            description="Change to 1.10.1"
+            family="Update versions"
+            oldString="1.8.2"
+            replacement="1.10.1"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="123"
+            column="20"
+            startOffset="3531"
+            endLine="123"
+            endColumn="62"
+            endOffset="3573"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.compose:compose-bom than 2023.08.00 is available: 2025.07.00">
+        <fix-replace
+            description="Change to 2025.07.00"
+            family="Update versions"
+            oldString="2023.08.00"
+            replacement="2025.07.00"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="126"
+            column="20"
+            startOffset="3627"
+            endLine="126"
+            endColumn="71"
+            endOffset="3678"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.tv:tv-foundation than 1.0.0-alpha10 is available: 1.0.0-alpha12">
+        <fix-replace
+            description="Change to 1.0.0-alpha12"
+            family="Update versions"
+            oldString="1.0.0-alpha10"
+            replacement="1.0.0-alpha12"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="131"
+            column="20"
+            startOffset="3918"
+            endLine="131"
+            endColumn="61"
+            endOffset="3959"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.tv:tv-material than 1.0.0-alpha10 is available: 1.0.1">
+        <fix-replace
+            description="Change to 1.0.1"
+            family="Update versions"
+            oldString="1.0.0-alpha10"
+            replacement="1.0.1"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="132"
+            column="20"
+            startOffset="3980"
+            endLine="132"
+            endColumn="59"
+            endOffset="4019"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.room:room-runtime than 2.6.1 is available: 2.7.2">
+        <fix-replace
+            description="Change to 2.7.2"
+            family="Update versions"
+            oldString="2.6.1"
+            replacement="2.7.2"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="135"
+            column="20"
+            startOffset="4070"
+            endLine="135"
+            endColumn="54"
+            endOffset="4104"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.room:room-ktx than 2.6.1 is available: 2.7.2">
+        <fix-replace
+            description="Change to 2.7.2"
+            family="Update versions"
+            oldString="2.6.1"
+            replacement="2.7.2"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="136"
+            column="20"
+            startOffset="4125"
+            endLine="136"
+            endColumn="50"
+            endOffset="4155"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.room:room-compiler than 2.6.1 is available: 2.7.2">
+        <fix-replace
+            description="Change to 2.7.2"
+            family="Update versions"
+            oldString="2.6.1"
+            replacement="2.7.2"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="137"
+            column="9"
+            startOffset="4165"
+            endLine="137"
+            endColumn="44"
+            endOffset="4200"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.room:room-testing than 2.6.1 is available: 2.7.2">
+        <fix-replace
+            description="Change to 2.7.2"
+            family="Update versions"
+            oldString="2.6.1"
+            replacement="2.7.2"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="157"
+            column="24"
+            startOffset="4972"
+            endLine="157"
+            endColumn="58"
+            endOffset="5006"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.test.ext:junit than 1.1.5 is available: 1.2.1">
+        <fix-replace
+            description="Change to 1.2.1"
+            family="Update versions"
+            oldString="1.1.5"
+            replacement="1.2.1"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="161"
+            column="31"
+            startOffset="5143"
+            endLine="161"
+            endColumn="62"
+            endOffset="5174"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.test.espresso:espresso-core than 3.5.1 is available: 3.6.1">
+        <fix-replace
+            description="Change to 3.6.1"
+            family="Update versions"
+            oldString="3.5.1"
+            replacement="3.6.1"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="162"
+            column="31"
+            startOffset="5206"
+            endLine="162"
+            endColumn="75"
+            endOffset="5250"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.compose:compose-bom than 2023.08.00 is available: 2025.07.00">
+        <fix-replace
+            description="Change to 2025.07.00"
+            family="Update versions"
+            oldString="2023.08.00"
+            replacement="2025.07.00"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="163"
+            column="31"
+            startOffset="5282"
+            endLine="163"
+            endColumn="82"
+            endOffset="5333"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.test:runner than 1.5.2 is available: 1.6.2">
+        <fix-replace
+            description="Change to 1.6.2"
+            family="Update versions"
+            oldString="1.5.2"
+            replacement="1.6.2"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="165"
+            column="31"
+            startOffset="5433"
+            endLine="165"
+            endColumn="59"
+            endOffset="5461"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.test:rules than 1.5.0 is available: 1.6.1">
+        <fix-replace
+            description="Change to 1.6.1"
+            family="Update versions"
+            oldString="1.5.0"
+            replacement="1.6.1"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="166"
+            column="31"
+            startOffset="5493"
+            endLine="166"
+            endColumn="58"
+            endOffset="5520"/>
+    </incident>
+
+    <incident
+        id="GradleDependency"
+        severity="warning"
+        message="A newer version of androidx.tv:tv-foundation than 1.0.0-alpha10 is available: 1.0.0-alpha12">
+        <fix-replace
+            description="Change to 1.0.0-alpha12"
+            family="Update versions"
+            oldString="1.0.0-alpha10"
+            replacement="1.0.0-alpha12"
+            priority="0"/>
+        <location
+            file="${:app*projectDir}/build.gradle.kts"
+            line="169"
+            column="31"
+            startOffset="5692"
+            endLine="169"
+            endColumn="72"
+            endOffset="5733"/>
+    </incident>
+
+</incidents>

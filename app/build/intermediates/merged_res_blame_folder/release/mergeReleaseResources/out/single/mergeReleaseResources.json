@@ -1,0 +1,10 @@
+[
+    {
+        "merged": "com.newsapp.tv.app-release-49:/drawable_app_banner.xml.flat",
+        "source": "com.newsapp.tv.app-main-50:/drawable/app_banner.xml"
+    },
+    {
+        "merged": "com.newsapp.tv.app-release-49:/mipmap-anydpi_ic_launcher.xml.flat",
+        "source": "com.newsapp.tv.app-main-50:/mipmap-anydpi/ic_launcher.xml"
+    }
+]

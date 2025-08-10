@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<incidents format="6" by="lint 8.5.0" type="conditional_incidents">
+
+    <incident
+        id="GestureBackNavigation"
+        severity="warning"
+        message="If intercepting back events, this should be handled through the registration of callbacks on the window level; Please see https://developer.android.com/about/versions/13/features/predictive-back-gesture">
+        <show-url
+            description="Show https://developer.android.com/about/versions/13/features/predictive-back-gesture"
+            url="https://developer.android.com/about/versions/13/features/predictive-back-gesture"/>
+        <location
+            file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/newsapp/tv/MainActivity.kt"
+            line="86"
+            column="29"
+            startOffset="3704"
+            endLine="86"
+            endColumn="63"
+            endOffset="3738"/>
+    </incident>
+
+</incidents>
