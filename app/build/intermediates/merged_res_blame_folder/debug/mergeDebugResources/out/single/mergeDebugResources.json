@@ -1,10 +1,22 @@
 [
     {
-        "merged": "com.newsapp.tv.app-debug-53:/drawable_app_banner.xml.flat",
-        "source": "com.newsapp.tv.app-main-55:/drawable/app_banner.xml"
+        "merged": "C:\\Users\\born2\\.gradle\\daemon\\8.7\\com.newsapp.tv.app-debug-53:\\drawable_app_banner.xml.flat",
+        "source": "C:\\Users\\born2\\.gradle\\daemon\\8.7\\com.newsapp.tv.app-main-55:\\drawable\\app_banner.xml"
     },
     {
-        "merged": "com.newsapp.tv.app-debug-53:/mipmap-anydpi_ic_launcher.xml.flat",
-        "source": "com.newsapp.tv.app-main-55:/mipmap-anydpi/ic_launcher.xml"
+        "merged": "com.newsapp.tv.app-debug-53:/drawable_app_banner.png.flat",
+        "source": "com.newsapp.tv.app-main-55:/drawable/app_banner.png"
+    },
+    {
+        "merged": "com.newsapp.tv.app-debug-53:/mipmap_app_banner.png.flat",
+        "source": "com.newsapp.tv.app-main-55:/mipmap/app_banner.png"
+    },
+    {
+        "merged": "C:\\Users\\born2\\.gradle\\daemon\\8.7\\com.newsapp.tv.app-debug-53:\\mipmap-anydpi_ic_launcher.xml.flat",
+        "source": "C:\\Users\\born2\\.gradle\\daemon\\8.7\\com.newsapp.tv.app-main-55:\\mipmap-anydpi\\ic_launcher.xml"
+    },
+    {
+        "merged": "com.newsapp.tv.app-debug-53:/drawable_app_banner2.xml.flat",
+        "source": "com.newsapp.tv.app-main-55:/drawable/app_banner2.xml"
     }
 ]

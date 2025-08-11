@@ -10,12 +10,12 @@
             url="https://developer.android.com/about/versions/13/features/predictive-back-gesture"/>
         <location
             file="${:app*debug*MAIN*sourceProvider*0*javaDir*0}/com/newsapp/tv/MainActivity.kt"
-            line="86"
+            line="94"
             column="29"
-            startOffset="3704"
-            endLine="86"
+            startOffset="4131"
+            endLine="94"
             endColumn="63"
-            endOffset="3738"/>
+            endOffset="4165"/>
     </incident>
 
 </incidents>

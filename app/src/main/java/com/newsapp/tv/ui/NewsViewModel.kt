@@ -21,7 +21,8 @@ data class NewsUiState(
     val headlineDuration: Int = 10, // default 5 seconds
     val selectedCategories: Set<NewsCategory> = setOf(),
     val selectedRegions: Set<NewsRegion> = setOf(),
-    val allNewsItems: List<NewsItem> = listOf() // Added to track all loaded news
+    val allNewsItems: List<NewsItem> = listOf(), // Added to track all loaded news
+    val allRssFeeds: List<RssFeed> = listOf()
 )
 
 @HiltViewModel
@@ -40,6 +41,7 @@ class NewsViewModel @Inject constructor(
     init {
         loadUserPreferences()
         addDefaultFeeds()
+        loadAllRssFeeds()
         // Delay refreshNews to ensure feeds are loaded first
         viewModelScope.launch {
             delay(10000) // Reduced delay since we're adding multiple feeds
@@ -63,6 +65,14 @@ class NewsViewModel @Inject constructor(
             }
             
             println("Added ${newFeeds.size} new RSS feeds")
+        }
+    }
+
+    private fun loadAllRssFeeds() {
+        viewModelScope.launch {
+            repository.getAllFeeds().collect { feeds ->
+                _uiState.update { it.copy(allRssFeeds = feeds) }
+            }
         }
     }
 
@@ -310,10 +320,36 @@ class NewsViewModel @Inject constructor(
                 )
                 repository.addFeed(rssFeed)
                 // Refresh news to include the new feed
+                refreshNews() // <--- Call refreshNews()
+            } catch (e: Exception) {
+                _uiState.update { it.copy(error = "Failed to add feed: ${e.message}") }
+                e.printStackTrace()
+            }
+        }
+    }
+
+
+
+    fun removeRssFeed(url: String) {
+        viewModelScope.launch {
+            try {
+                repository.removeFeed(url)
+                // Refresh news to exclude the removed feed
                 refreshNews()
             } catch (e: Exception) {
-                // Handle error - could update UI state to show error message
-                _uiState.update { it.copy(error = "Failed to add RSS feed: ${e.message}") }
+                _uiState.update { it.copy(error = "Failed to remove RSS feed: ${e.message}") }
+            }
+        }
+    }
+
+    fun updateRssFeed(feed: RssFeed) {
+        viewModelScope.launch {
+            try {
+                repository.updateFeed(feed)
+                // Refresh news to reflect the updated feed
+                refreshNews()
+            } catch (e: Exception) {
+                _uiState.update { it.copy(error = "Failed to update RSS feed: ${e.message}") }
             }
         }
     }

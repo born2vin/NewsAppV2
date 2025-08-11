@@ -23,6 +23,9 @@ interface RssFeedDao {
     
     @Query("DELETE FROM rss_feeds")
     suspend fun clearAllFeeds()
+    
+    @Update
+    suspend fun updateFeed(feed: RssFeed)
 }
 
 @Dao

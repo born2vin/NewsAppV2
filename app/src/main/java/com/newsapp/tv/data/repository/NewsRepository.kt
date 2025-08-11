@@ -19,27 +19,35 @@ class NewsRepository @Inject constructor(
     private val userPreferencesDao: UserPreferencesDao
 ) {
     // RSS Feed operations
-    fun getAllFeeds() = rssFeedDao.getAllFeeds()
+    fun getAllFeeds(): Flow<List<RssFeed>> = rssFeedDao.getAllFeeds()
     
-    fun getFilteredFeeds(categories: Set<NewsCategory>, regions: Set<NewsRegion>) = 
+    fun getFilteredFeeds(categories: Set<NewsCategory>, regions: Set<NewsRegion>): Flow<List<RssFeed>> = 
         rssFeedDao.getFilteredFeeds(categories, regions)
 
-    suspend fun addFeed(feed: RssFeed) = rssFeedDao.insertFeed(feed)
-    
-    suspend fun removeFeed(feed: RssFeed) = rssFeedDao.deleteFeed(feed)
+    suspend fun addFeed(feed: RssFeed) {
+        rssFeedDao.insertFeed(feed)
+    }
+
+    suspend fun removeFeed(feed: RssFeed) {
+        rssFeedDao.deleteFeed(feed)
+    }
     
     suspend fun removeFeed(url: String) {
         rssFeedDao.deleteFeedByUrl(url)
     }
-    
+
+    suspend fun updateFeed(feed: RssFeed) {
+        rssFeedDao.updateFeed(feed)
+    }
+
     suspend fun clearAllFeeds() {
         rssFeedDao.clearAllFeeds()
     }
 
     // News operations
-    fun getAllNews() = newsItemDao.getAllNews()
+    fun getAllNews(): Flow<List<NewsItem>> = newsItemDao.getAllNews()
     
-    fun getFilteredNews(categories: Set<NewsCategory>, regions: Set<NewsRegion>) =
+    fun getFilteredNews(categories: Set<NewsCategory>, regions: Set<NewsRegion>): Flow<List<NewsItem>> =
         newsItemDao.getFilteredNews(categories, regions)
 
     suspend fun fetchAndSaveNews(feed: RssFeed) {
@@ -86,7 +94,7 @@ class NewsRepository @Inject constructor(
         newsItemDao.updateReadStatus(newsId, isRead)
 
     // User preferences operations
-    fun getUserPreferences() = userPreferencesDao.getUserPreferences()
+    fun getUserPreferences(): Flow<UserPreferences?> = userPreferencesDao.getUserPreferences()
 
     suspend fun updateUserPreferences(preferences: UserPreferences) =
         userPreferencesDao.insertUserPreferences(preferences)

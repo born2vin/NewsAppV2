@@ -12,7 +12,7 @@ import javax.inject.Singleton
 
 @Module
 @InstallIn(SingletonComponent::class)
-object AppModule {
+class AppModule {
     @Provides
     @Singleton
     fun provideNewsDatabase(
@@ -34,4 +34,4 @@ object AppModule {
     @Provides
     @Singleton
     fun provideUserPreferencesDao(db: NewsDatabase) = db.userPreferencesDao()
-} 
+}

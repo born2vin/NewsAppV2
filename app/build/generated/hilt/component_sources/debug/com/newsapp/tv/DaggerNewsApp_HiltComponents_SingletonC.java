@@ -17,10 +17,9 @@ import com.newsapp.tv.di.AppModule_ProvideNewsItemDaoFactory;
 import com.newsapp.tv.di.AppModule_ProvideRssFeedDaoFactory;
 import com.newsapp.tv.di.AppModule_ProvideUserPreferencesDaoFactory;
 import com.newsapp.tv.ui.NewsViewModel;
-import com.newsapp.tv.ui.NewsViewModel_HiltModules_KeyModule_ProvideFactory;
+import com.newsapp.tv.ui.NewsViewModel_HiltModules;
 import dagger.hilt.android.ActivityRetainedLifecycle;
 import dagger.hilt.android.ViewModelLifecycle;
-import dagger.hilt.android.flags.HiltWrapper_FragmentGetContextFix_FragmentGetContextFixModule;
 import dagger.hilt.android.internal.builders.ActivityComponentBuilder;
 import dagger.hilt.android.internal.builders.ActivityRetainedComponentBuilder;
 import dagger.hilt.android.internal.builders.FragmentComponentBuilder;
@@ -31,16 +30,20 @@ import dagger.hilt.android.internal.builders.ViewWithFragmentComponentBuilder;
 import dagger.hilt.android.internal.lifecycle.DefaultViewModelFactories;
 import dagger.hilt.android.internal.lifecycle.DefaultViewModelFactories_InternalFactoryFactory_Factory;
 import dagger.hilt.android.internal.managers.ActivityRetainedComponentManager_LifecycleModule_ProvideActivityRetainedLifecycleFactory;
+import dagger.hilt.android.internal.managers.SavedStateHandleHolder;
 import dagger.hilt.android.internal.modules.ApplicationContextModule;
 import dagger.hilt.android.internal.modules.ApplicationContextModule_ProvideContextFactory;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.DoubleCheck;
+import dagger.internal.IdentifierNameString;
+import dagger.internal.KeepFieldType;
+import dagger.internal.LazyClassKeyMap;
 import dagger.internal.Preconditions;
+import dagger.internal.Provider;
 import java.util.Collections;
 import java.util.Map;
 import java.util.Set;
 import javax.annotation.processing.Generated;
-import javax.inject.Provider;
 
 @DaggerGenerated
 @Generated(
@@ -51,7 +54,8 @@ import javax.inject.Provider;
     "unchecked",
     "rawtypes",
     "KotlinInternal",
-    "KotlinInternalInJava"
+    "KotlinInternalInJava",
+    "cast"
 })
 public final class DaggerNewsApp_HiltComponents_SingletonC {
   private DaggerNewsApp_HiltComponents_SingletonC() {
@@ -62,17 +66,15 @@ public final class DaggerNewsApp_HiltComponents_SingletonC {
   }
 
   public static final class Builder {
+    private AppModule appModule;
+
     private ApplicationContextModule applicationContextModule;
 
     private Builder() {
     }
 
-    /**
-     * @deprecated This module is declared, but an instance is not used in the component. This method is a no-op. For more, see https://dagger.dev/unused-modules.
-     */
-    @Deprecated
     public Builder appModule(AppModule appModule) {
-      Preconditions.checkNotNull(appModule);
+      this.appModule = Preconditions.checkNotNull(appModule);
       return this;
     }
 
@@ -81,32 +83,35 @@ public final class DaggerNewsApp_HiltComponents_SingletonC {
       return this;
     }
 
-    /**
-     * @deprecated This module is declared, but an instance is not used in the component. This method is a no-op. For more, see https://dagger.dev/unused-modules.
-     */
-    @Deprecated
-    public Builder hiltWrapper_FragmentGetContextFix_FragmentGetContextFixModule(
-        HiltWrapper_FragmentGetContextFix_FragmentGetContextFixModule hiltWrapper_FragmentGetContextFix_FragmentGetContextFixModule) {
-      Preconditions.checkNotNull(hiltWrapper_FragmentGetContextFix_FragmentGetContextFixModule);
-      return this;
-    }
-
     public NewsApp_HiltComponents.SingletonC build() {
+      if (appModule == null) {
+        this.appModule = new AppModule();
+      }
       Preconditions.checkBuilderRequirement(applicationContextModule, ApplicationContextModule.class);
-      return new SingletonCImpl(applicationContextModule);
+      return new SingletonCImpl(appModule, applicationContextModule);
     }
   }
 
   private static final class ActivityRetainedCBuilder implements NewsApp_HiltComponents.ActivityRetainedC.Builder {
     private final SingletonCImpl singletonCImpl;
 
+    private SavedStateHandleHolder savedStateHandleHolder;
+
     private ActivityRetainedCBuilder(SingletonCImpl singletonCImpl) {
       this.singletonCImpl = singletonCImpl;
     }
 
     @Override
+    public ActivityRetainedCBuilder savedStateHandleHolder(
+        SavedStateHandleHolder savedStateHandleHolder) {
+      this.savedStateHandleHolder = Preconditions.checkNotNull(savedStateHandleHolder);
+      return this;
+    }
+
+    @Override
     public NewsApp_HiltComponents.ActivityRetainedC build() {
-      return new ActivityRetainedCImpl(singletonCImpl);
+      Preconditions.checkBuilderRequirement(savedStateHandleHolder, SavedStateHandleHolder.class);
+      return new ActivityRetainedCImpl(singletonCImpl, savedStateHandleHolder);
     }
   }
 
@@ -381,8 +386,8 @@ public final class DaggerNewsApp_HiltComponents_SingletonC {
     }
 
     @Override
-    public Set<String> getViewModelKeys() {
-      return Collections.<String>singleton(NewsViewModel_HiltModules_KeyModule_ProvideFactory.provide());
+    public Map<Class<?>, Boolean> getViewModelKeys() {
+      return LazyClassKeyMap.<Boolean>of(Collections.<String, Boolean>singletonMap(LazyClassKeyProvider.com_newsapp_tv_ui_NewsViewModel, NewsViewModel_HiltModules.KeyModule.provide()));
     }
 
     @Override
@@ -398,6 +403,14 @@ public final class DaggerNewsApp_HiltComponents_SingletonC {
     @Override
     public ViewComponentBuilder viewComponentBuilder() {
       return new ViewCBuilder(singletonCImpl, activityRetainedCImpl, activityCImpl);
+    }
+
+    @IdentifierNameString
+    private static final class LazyClassKeyProvider {
+      static String com_newsapp_tv_ui_NewsViewModel = "com.newsapp.tv.ui.NewsViewModel";
+
+      @KeepFieldType
+      NewsViewModel com_newsapp_tv_ui_NewsViewModel2;
     }
   }
 
@@ -427,8 +440,21 @@ public final class DaggerNewsApp_HiltComponents_SingletonC {
     }
 
     @Override
-    public Map<String, Provider<ViewModel>> getHiltViewModelMap() {
-      return Collections.<String, Provider<ViewModel>>singletonMap("com.newsapp.tv.ui.NewsViewModel", ((Provider) newsViewModelProvider));
+    public Map<Class<?>, javax.inject.Provider<ViewModel>> getHiltViewModelMap() {
+      return LazyClassKeyMap.<javax.inject.Provider<ViewModel>>of(Collections.<String, javax.inject.Provider<ViewModel>>singletonMap(LazyClassKeyProvider.com_newsapp_tv_ui_NewsViewModel, ((Provider) newsViewModelProvider)));
+    }
+
+    @Override
+    public Map<Class<?>, Object> getHiltViewModelAssistedMap() {
+      return Collections.<Class<?>, Object>emptyMap();
+    }
+
+    @IdentifierNameString
+    private static final class LazyClassKeyProvider {
+      static String com_newsapp_tv_ui_NewsViewModel = "com.newsapp.tv.ui.NewsViewModel";
+
+      @KeepFieldType
+      NewsViewModel com_newsapp_tv_ui_NewsViewModel2;
     }
 
     private static final class SwitchingProvider<T> implements Provider<T> {
@@ -468,15 +494,16 @@ public final class DaggerNewsApp_HiltComponents_SingletonC {
 
     private Provider<ActivityRetainedLifecycle> provideActivityRetainedLifecycleProvider;
 
-    private ActivityRetainedCImpl(SingletonCImpl singletonCImpl) {
+    private ActivityRetainedCImpl(SingletonCImpl singletonCImpl,
+        SavedStateHandleHolder savedStateHandleHolderParam) {
       this.singletonCImpl = singletonCImpl;
 
-      initialize();
+      initialize(savedStateHandleHolderParam);
 
     }
 
     @SuppressWarnings("unchecked")
-    private void initialize() {
+    private void initialize(final SavedStateHandleHolder savedStateHandleHolderParam) {
       this.provideActivityRetainedLifecycleProvider = DoubleCheck.provider(new SwitchingProvider<ActivityRetainedLifecycle>(singletonCImpl, activityRetainedCImpl, 0));
     }
 
@@ -530,6 +557,8 @@ public final class DaggerNewsApp_HiltComponents_SingletonC {
   }
 
   private static final class SingletonCImpl extends NewsApp_HiltComponents.SingletonC {
+    private final AppModule appModule;
+
     private final ApplicationContextModule applicationContextModule;
 
     private final SingletonCImpl singletonCImpl = this;
@@ -544,14 +573,17 @@ public final class DaggerNewsApp_HiltComponents_SingletonC {
 
     private Provider<NewsRepository> newsRepositoryProvider;
 
-    private SingletonCImpl(ApplicationContextModule applicationContextModuleParam) {
+    private SingletonCImpl(AppModule appModuleParam,
+        ApplicationContextModule applicationContextModuleParam) {
+      this.appModule = appModuleParam;
       this.applicationContextModule = applicationContextModuleParam;
-      initialize(applicationContextModuleParam);
+      initialize(appModuleParam, applicationContextModuleParam);
 
     }
 
     @SuppressWarnings("unchecked")
-    private void initialize(final ApplicationContextModule applicationContextModuleParam) {
+    private void initialize(final AppModule appModuleParam,
+        final ApplicationContextModule applicationContextModuleParam) {
       this.provideNewsDatabaseProvider = DoubleCheck.provider(new SwitchingProvider<NewsDatabase>(singletonCImpl, 2));
       this.provideRssFeedDaoProvider = DoubleCheck.provider(new SwitchingProvider<RssFeedDao>(singletonCImpl, 1));
       this.provideNewsItemDaoProvider = DoubleCheck.provider(new SwitchingProvider<NewsItemDao>(singletonCImpl, 3));
@@ -596,16 +628,16 @@ public final class DaggerNewsApp_HiltComponents_SingletonC {
           return (T) new NewsRepository(singletonCImpl.provideRssFeedDaoProvider.get(), singletonCImpl.provideNewsItemDaoProvider.get(), singletonCImpl.provideUserPreferencesDaoProvider.get());
 
           case 1: // com.newsapp.tv.data.db.RssFeedDao 
-          return (T) AppModule_ProvideRssFeedDaoFactory.provideRssFeedDao(singletonCImpl.provideNewsDatabaseProvider.get());
+          return (T) AppModule_ProvideRssFeedDaoFactory.provideRssFeedDao(singletonCImpl.appModule, singletonCImpl.provideNewsDatabaseProvider.get());
 
           case 2: // com.newsapp.tv.data.db.NewsDatabase 
-          return (T) AppModule_ProvideNewsDatabaseFactory.provideNewsDatabase(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
+          return (T) AppModule_ProvideNewsDatabaseFactory.provideNewsDatabase(singletonCImpl.appModule, ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
 
           case 3: // com.newsapp.tv.data.db.NewsItemDao 
-          return (T) AppModule_ProvideNewsItemDaoFactory.provideNewsItemDao(singletonCImpl.provideNewsDatabaseProvider.get());
+          return (T) AppModule_ProvideNewsItemDaoFactory.provideNewsItemDao(singletonCImpl.appModule, singletonCImpl.provideNewsDatabaseProvider.get());
 
           case 4: // com.newsapp.tv.data.db.UserPreferencesDao 
-          return (T) AppModule_ProvideUserPreferencesDaoFactory.provideUserPreferencesDao(singletonCImpl.provideNewsDatabaseProvider.get());
+          return (T) AppModule_ProvideUserPreferencesDaoFactory.provideUserPreferencesDao(singletonCImpl.appModule, singletonCImpl.provideNewsDatabaseProvider.get());
 
           default: throw new AssertionError(id);
         }

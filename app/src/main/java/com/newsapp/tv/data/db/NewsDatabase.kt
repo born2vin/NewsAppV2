@@ -28,7 +28,7 @@ abstract class NewsDatabase : RoomDatabase() {
                     NewsDatabase::class.java,
                     "news_database"
                 )
-                .fallbackToDestructiveMigration()
+                .fallbackToDestructiveMigration(false)
                 .build()
                 INSTANCE = instance
                 instance
@@ -69,4 +69,4 @@ class Converters {
         val type = object : TypeToken<Set<NewsRegion>>() {}.type
         return gson.fromJson(value, type)
     }
-} 
+}

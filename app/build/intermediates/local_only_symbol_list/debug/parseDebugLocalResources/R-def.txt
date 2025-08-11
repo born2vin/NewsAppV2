@@ -1,6 +1,8 @@
 R_DEF: Internal format may change without notice
 local
 drawable app_banner
+drawable app_banner2
+mipmap app_banner
 mipmap ic_launcher
 string app_name
 style Theme.NewsApp

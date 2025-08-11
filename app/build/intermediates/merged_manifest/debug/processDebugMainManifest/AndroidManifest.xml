@@ -37,8 +37,7 @@
         android:theme="@style/Theme.NewsApp" >
         <activity
             android:name="com.newsapp.tv.MainActivity"
-            android:exported="true"
-            android:screenOrientation="landscape" >
+            android:exported="true" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
@@ -46,10 +45,10 @@
             </intent-filter>
         </activity>
         <activity
-            android:name="androidx.activity.ComponentActivity"
+            android:name="androidx.compose.ui.tooling.PreviewActivity"
             android:exported="true" />
         <activity
-            android:name="androidx.compose.ui.tooling.PreviewActivity"
+            android:name="androidx.activity.ComponentActivity"
             android:exported="true" />
 
         <provider

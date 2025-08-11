@@ -177,9 +177,9 @@ document.getElementById(id).style.display = 'none';
 <div class="mdl-layout mdl-js-layout mdl-layout--fixed-header">
   <header class="mdl-layout__header">
     <div class="mdl-layout__header-row">
-      <span class="mdl-layout-title">Lint Report: 18 warnings</span>
+      <span class="mdl-layout-title">Lint Report: 13 warnings</span>
       <div class="mdl-layout-spacer"></div>
-      <nav class="mdl-navigation mdl-layout--large-screen-only">Check performed at Sat Jul 26 22:06:06 IST 2025 by AGP (8.5.0)</nav>
+      <nav class="mdl-navigation mdl-layout--large-screen-only">Check performed at Mon Aug 11 13:37:29 IST 2025 by AGP (8.5.0)</nav>
     </div>
   </header>
   <div class="mdl-layout__drawer">
@@ -187,8 +187,7 @@ document.getElementById(id).style.display = 'none';
     <nav class="mdl-navigation">
       <a class="mdl-navigation__link" href="#overview"><i class="material-icons">dashboard</i>Overview</a>
       <a class="mdl-navigation__link" href="#OldTargetApi"><i class="material-icons warning-icon">warning</i>Target SDK attribute is not targeting latest version (1)</a>
-      <a class="mdl-navigation__link" href="#GradleDependency"><i class="material-icons warning-icon">warning</i>Obsolete Gradle Dependency (16)</a>
-      <a class="mdl-navigation__link" href="#DiscouragedApi"><i class="material-icons warning-icon">warning</i>Using discouraged APIs (1)</a>
+      <a class="mdl-navigation__link" href="#GradleDependency"><i class="material-icons warning-icon">warning</i>Obsolete Gradle Dependency (12)</a>
     </nav>
   </div>
   <main class="mdl-layout__content">
@@ -207,12 +206,9 @@ document.getElementById(id).style.display = 'none';
 <td class="countColumn">1</td><td class="issueColumn"><i class="material-icons warning-icon">warning</i>
 <a href="#OldTargetApi">OldTargetApi</a>: Target SDK attribute is not targeting latest version</td></tr>
 <tr>
-<td class="countColumn">16</td><td class="issueColumn"><i class="material-icons warning-icon">warning</i>
+<td class="countColumn">12</td><td class="issueColumn"><i class="material-icons warning-icon">warning</i>
 <a href="#GradleDependency">GradleDependency</a>: Obsolete Gradle Dependency</td></tr>
-<tr>
-<td class="countColumn">1</td><td class="issueColumn"><i class="material-icons warning-icon">warning</i>
-<a href="#DiscouragedApi">DiscouragedApi</a>: Using discouraged APIs</td></tr>
-<tr><td></td><td class="categoryColumn"><a href="#ExtraIssues">Included Additional Checks (60)</a>
+<tr><td></td><td class="categoryColumn"><a href="#ExtraIssues">Included Additional Checks (63)</a>
 </td></tr>
 <tr><td></td><td class="categoryColumn"><a href="#MissingIssues">Disabled Checks (41)</a>
 </td></tr>
@@ -233,13 +229,13 @@ Dismiss</button>            </div>
               <div class="mdl-card__supporting-text">
 <div class="issue">
 <div class="warningslist">
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:17</span>: <span class="message">Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the <code>android.os.Build.VERSION_CODES</code> javadoc for details.</span><br /><pre class="errorlines">
-<span class="lineno">  14 </span>    defaultConfig {
-<span class="lineno">  15 </span>        applicationId = "com.newsapp.tv"
-<span class="lineno">  16 </span>        minSdk = 21
-<span class="caretline"><span class="lineno">  17 </span>        <span class="warning">targetSdk = 34</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno">  18 </span>        versionCode = 1
-<span class="lineno">  19 </span>        versionName = "1.0"
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:28</span>: <span class="message">Not targeting the latest versions of Android; compatibility modes apply. Consider testing and updating this version. Consult the <code>android.os.Build.VERSION_CODES</code> javadoc for details.</span><br /><pre class="errorlines">
+<span class="lineno">  25 </span>    defaultConfig {
+<span class="lineno">  26 </span>        applicationId = "com.newsapp.tv"
+<span class="lineno">  27 </span>        minSdk = 21
+<span class="caretline"><span class="lineno">  28 </span>        <span class="warning">targetSdk = 34</span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno">  29 </span>        versionCode = 1
+<span class="lineno">  30 </span>        versionName = "1.0"
 </pre>
 
 </div>
@@ -283,166 +279,126 @@ Dismiss</button>            </div>
               <div class="mdl-card__supporting-text">
 <div class="issue">
 <div class="warningslist">
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:121</span>: <span class="message">A newer version of androidx.core:core-ktx than 1.12.0 is available: 1.16.0</span><br /><pre class="errorlines">
-<span class="lineno"> 118 </span>
-<span class="lineno"> 119 </span>dependencies {
-<span class="lineno"> 120 </span>    // Core Android dependencies
-<span class="caretline"><span class="lineno"> 121 </span>    implementation(<span class="warning">"androidx.core:core-ktx:1.12.0"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 122 </span>    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
-<span class="lineno"> 123 </span>    implementation("androidx.activity:activity-compose:1.8.2")
-<span class="lineno"> 124 </span>    
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:99</span>: <span class="message">A newer version of androidx.core:core-ktx than 1.13.1 is available: 1.16.0</span><br /><pre class="errorlines">
+<span class="lineno">  96 </span>
+<span class="lineno">  97 </span>dependencies {
+<span class="lineno">  98 </span>    // Core Android dependencies
+<span class="caretline"><span class="lineno">  99 </span>    implementation(<span class="warning">"androidx.core:core-ktx:1.13.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 100 </span>    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.4")
+<span class="lineno"> 101 </span>    implementation("androidx.activity:activity-compose:1.9.1")
+<span class="lineno"> 102 </span>    
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:122</span>: <span class="message">A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.7.0 is available: 2.9.2</span><br /><pre class="errorlines">
-<span class="lineno"> 119 </span>dependencies {
-<span class="lineno"> 120 </span>    // Core Android dependencies
-<span class="lineno"> 121 </span>    implementation("androidx.core:core-ktx:1.12.0")
-<span class="caretline"><span class="lineno"> 122 </span>    implementation(<span class="warning">"androidx.lifecycle:lifecycle-runtime-ktx:2.7.0"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 123 </span>    implementation("androidx.activity:activity-compose:1.8.2")
-<span class="lineno"> 124 </span>    
-<span class="lineno"> 125 </span>    // Compose dependencies
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:100</span>: <span class="message">A newer version of androidx.lifecycle:lifecycle-runtime-ktx than 2.8.4 is available: 2.9.2</span><br /><pre class="errorlines">
+<span class="lineno">  97 </span>dependencies {
+<span class="lineno">  98 </span>    // Core Android dependencies
+<span class="lineno">  99 </span>    implementation("androidx.core:core-ktx:1.13.1")
+<span class="caretline"><span class="lineno"> 100 </span>    implementation(<span class="warning">"androidx.lifecycle:lifecycle-runtime-ktx:2.8.4"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 101 </span>    implementation("androidx.activity:activity-compose:1.9.1")
+<span class="lineno"> 102 </span>    
+<span class="lineno"> 103 </span>    // Compose dependencies
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:123</span>: <span class="message">A newer version of androidx.activity:activity-compose than 1.8.2 is available: 1.10.1</span><br /><pre class="errorlines">
-<span class="lineno"> 120 </span>    // Core Android dependencies
-<span class="lineno"> 121 </span>    implementation("androidx.core:core-ktx:1.12.0")
-<span class="lineno"> 122 </span>    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.7.0")
-<span class="caretline"><span class="lineno"> 123 </span>    implementation(<span class="warning">"androidx.activity:activity-compose:1.8.2"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 124 </span>    
-<span class="lineno"> 125 </span>    // Compose dependencies
-<span class="lineno"> 126 </span>    implementation(platform("androidx.compose:compose-bom:2023.08.00"))
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:101</span>: <span class="message">A newer version of androidx.activity:activity-compose than 1.9.1 is available: 1.10.1</span><br /><pre class="errorlines">
+<span class="lineno">  98 </span>    // Core Android dependencies
+<span class="lineno">  99 </span>    implementation("androidx.core:core-ktx:1.13.1")
+<span class="lineno"> 100 </span>    implementation("androidx.lifecycle:lifecycle-runtime-ktx:2.8.4")
+<span class="caretline"><span class="lineno"> 101 </span>    implementation(<span class="warning">"androidx.activity:activity-compose:1.9.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 102 </span>    
+<span class="lineno"> 103 </span>    // Compose dependencies
+<span class="lineno"> 104 </span>    implementation(platform("androidx.compose:compose-bom:2024.06.00"))
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:126</span>: <span class="message">A newer version of androidx.compose:compose-bom than 2023.08.00 is available: 2025.07.00</span><br /><pre class="errorlines">
-<span class="lineno"> 123 </span>    implementation("androidx.activity:activity-compose:1.8.2")
-<span class="lineno"> 124 </span>    
-<span class="lineno"> 125 </span>    // Compose dependencies
-<span class="caretline"><span class="lineno"> 126 </span>    implementation(<span class="warning">platform("androidx.compose:compose-bom:2023.08.00")</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 127 </span>    implementation("androidx.compose.ui:ui")
-<span class="lineno"> 128 </span>    implementation("androidx.compose.ui:ui-graphics")
-<span class="lineno"> 129 </span>    implementation("androidx.compose.ui:ui-tooling-preview")
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:104</span>: <span class="message">A newer version of androidx.compose:compose-bom than 2024.06.00 is available: 2025.07.00</span><br /><pre class="errorlines">
+<span class="lineno"> 101 </span>    implementation("androidx.activity:activity-compose:1.9.1")
+<span class="lineno"> 102 </span>    
+<span class="lineno"> 103 </span>    // Compose dependencies
+<span class="caretline"><span class="lineno"> 104 </span>    implementation(<span class="warning">platform("androidx.compose:compose-bom:2024.06.00")</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 105 </span>    implementation("androidx.compose.ui:ui")
+<span class="lineno"> 106 </span>    implementation("androidx.compose.ui:ui-graphics")
+<span class="lineno"> 107 </span>    implementation("androidx.compose.ui:ui-tooling-preview")
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:131</span>: <span class="message">A newer version of androidx.tv:tv-foundation than 1.0.0-alpha10 is available: 1.0.0-alpha12</span><br /><pre class="errorlines">
-<span class="lineno"> 128 </span>    implementation("androidx.compose.ui:ui-graphics")
-<span class="lineno"> 129 </span>    implementation("androidx.compose.ui:ui-tooling-preview")
-<span class="lineno"> 130 </span>    implementation("androidx.compose.material3:material3")
-<span class="caretline"><span class="lineno"> 131 </span>    implementation(<span class="warning">"androidx.tv:tv-foundation:1.0.0-alpha10"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 132 </span>    implementation("androidx.tv:tv-material:1.0.0-alpha10")
-<span class="lineno"> 133 </span>    
-<span class="lineno"> 134 </span>    // Room dependencies
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:109</span>: <span class="message">A newer version of androidx.tv:tv-foundation than 1.0.0-alpha10 is available: 1.0.0-alpha12</span><br /><pre class="errorlines">
+<span class="lineno"> 106 </span>    implementation("androidx.compose.ui:ui-graphics")
+<span class="lineno"> 107 </span>    implementation("androidx.compose.ui:ui-tooling-preview")
+<span class="lineno"> 108 </span>    implementation("androidx.compose.material3:material3")
+<span class="caretline"><span class="lineno"> 109 </span>    implementation(<span class="warning">"androidx.tv:tv-foundation:1.0.0-alpha10"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 110 </span>    implementation("androidx.tv:tv-material:1.0.0-alpha10")
+<span class="lineno"> 111 </span>    
+<span class="lineno"> 112 </span>    // Room dependencies
 </pre>
 
-<button class="mdl-button mdl-js-button mdl-button--primary" id="GradleDependencyDivLink" onclick="reveal('GradleDependencyDiv');" />+ 11 More Occurrences...</button>
+<button class="mdl-button mdl-js-button mdl-button--primary" id="GradleDependencyDivLink" onclick="reveal('GradleDependencyDiv');" />+ 7 More Occurrences...</button>
 <div id="GradleDependencyDiv" style="display: none">
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:132</span>: <span class="message">A newer version of androidx.tv:tv-material than 1.0.0-alpha10 is available: 1.0.1</span><br /><pre class="errorlines">
-<span class="lineno"> 129 </span>    implementation("androidx.compose.ui:ui-tooling-preview")
-<span class="lineno"> 130 </span>    implementation("androidx.compose.material3:material3")
-<span class="lineno"> 131 </span>    implementation("androidx.tv:tv-foundation:1.0.0-alpha10")
-<span class="caretline"><span class="lineno"> 132 </span>    implementation(<span class="warning">"androidx.tv:tv-material:1.0.0-alpha10"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 133 </span>    
-<span class="lineno"> 134 </span>    // Room dependencies
-<span class="lineno"> 135 </span>    implementation("androidx.room:room-runtime:2.6.1")
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:110</span>: <span class="message">A newer version of androidx.tv:tv-material than 1.0.0-alpha10 is available: 1.0.1</span><br /><pre class="errorlines">
+<span class="lineno"> 107 </span>    implementation("androidx.compose.ui:ui-tooling-preview")
+<span class="lineno"> 108 </span>    implementation("androidx.compose.material3:material3")
+<span class="lineno"> 109 </span>    implementation("androidx.tv:tv-foundation:1.0.0-alpha10")
+<span class="caretline"><span class="lineno"> 110 </span>    implementation(<span class="warning">"androidx.tv:tv-material:1.0.0-alpha10"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 111 </span>    
+<span class="lineno"> 112 </span>    // Room dependencies
+<span class="lineno"> 113 </span>    implementation("androidx.room:room-runtime:2.7.2")
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:135</span>: <span class="message">A newer version of androidx.room:room-runtime than 2.6.1 is available: 2.7.2</span><br /><pre class="errorlines">
-<span class="lineno"> 132 </span>    implementation("androidx.tv:tv-material:1.0.0-alpha10")
-<span class="lineno"> 133 </span>    
-<span class="lineno"> 134 </span>    // Room dependencies
-<span class="caretline"><span class="lineno"> 135 </span>    implementation(<span class="warning">"androidx.room:room-runtime:2.6.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 136 </span>    implementation("androidx.room:room-ktx:2.6.1")
-<span class="lineno"> 137 </span>    ksp("androidx.room:room-compiler:2.6.1")
-<span class="lineno"> 138 </span>    
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:139</span>: <span class="message">A newer version of androidx.test.ext:junit than 1.2.1 is available: 1.3.0</span><br /><pre class="errorlines">
+<span class="lineno"> 136 </span>    testImplementation("app.cash.turbine:turbine:1.0.0") // For Flow testing
+<span class="lineno"> 137 </span>    
+<span class="lineno"> 138 </span>    // Android Testing
+<span class="caretline"><span class="lineno"> 139 </span>    androidTestImplementation(<span class="warning">"androidx.test.ext:junit:1.2.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 140 </span>    androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
+<span class="lineno"> 141 </span>    androidTestImplementation(platform("androidx.compose:compose-bom:2024.06.00"))
+<span class="lineno"> 142 </span>    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:136</span>: <span class="message">A newer version of androidx.room:room-ktx than 2.6.1 is available: 2.7.2</span><br /><pre class="errorlines">
-<span class="lineno"> 133 </span>    
-<span class="lineno"> 134 </span>    // Room dependencies
-<span class="lineno"> 135 </span>    implementation("androidx.room:room-runtime:2.6.1")
-<span class="caretline"><span class="lineno"> 136 </span>    implementation(<span class="warning">"androidx.room:room-ktx:2.6.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 137 </span>    ksp("androidx.room:room-compiler:2.6.1")
-<span class="lineno"> 138 </span>    
-<span class="lineno"> 139 </span>    // Networking
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:140</span>: <span class="message">A newer version of androidx.test.espresso:espresso-core than 3.6.1 is available: 3.7.0</span><br /><pre class="errorlines">
+<span class="lineno"> 137 </span>    
+<span class="lineno"> 138 </span>    // Android Testing
+<span class="lineno"> 139 </span>    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+<span class="caretline"><span class="lineno"> 140 </span>    androidTestImplementation(<span class="warning">"androidx.test.espresso:espresso-core:3.6.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 141 </span>    androidTestImplementation(platform("androidx.compose:compose-bom:2024.06.00"))
+<span class="lineno"> 142 </span>    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+<span class="lineno"> 143 </span>    androidTestImplementation("androidx.test:runner:1.6.2")
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:137</span>: <span class="message">A newer version of androidx.room:room-compiler than 2.6.1 is available: 2.7.2</span><br /><pre class="errorlines">
-<span class="lineno"> 134 </span>    // Room dependencies
-<span class="lineno"> 135 </span>    implementation("androidx.room:room-runtime:2.6.1")
-<span class="lineno"> 136 </span>    implementation("androidx.room:room-ktx:2.6.1")
-<span class="caretline"><span class="lineno"> 137 </span>    ksp(<span class="warning">"androidx.room:room-compiler:2.6.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 138 </span>    
-<span class="lineno"> 139 </span>    // Networking
-<span class="lineno"> 140 </span>    implementation("com.squareup.retrofit2:retrofit:2.9.0")
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:141</span>: <span class="message">A newer version of androidx.compose:compose-bom than 2024.06.00 is available: 2025.07.00</span><br /><pre class="errorlines">
+<span class="lineno"> 138 </span>    // Android Testing
+<span class="lineno"> 139 </span>    androidTestImplementation("androidx.test.ext:junit:1.2.1")
+<span class="lineno"> 140 </span>    androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
+<span class="caretline"><span class="lineno"> 141 </span>    androidTestImplementation(<span class="warning">platform("androidx.compose:compose-bom:2024.06.00")</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 142 </span>    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+<span class="lineno"> 143 </span>    androidTestImplementation("androidx.test:runner:1.6.2")
+<span class="lineno"> 144 </span>    androidTestImplementation("androidx.test:rules:1.6.1")
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:157</span>: <span class="message">A newer version of androidx.room:room-testing than 2.6.1 is available: 2.7.2</span><br /><pre class="errorlines">
-<span class="lineno"> 154 </span>    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.7.3")
-<span class="lineno"> 155 </span>    testImplementation("androidx.arch.core:core-testing:2.2.0")
-<span class="lineno"> 156 </span>    testImplementation("com.google.truth:truth:1.1.5")
-<span class="caretline"><span class="lineno"> 157 </span>    testImplementation(<span class="warning">"androidx.room:room-testing:2.6.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 158 </span>    testImplementation("app.cash.turbine:turbine:1.0.0") // For Flow testing
-<span class="lineno"> 159 </span>    
-<span class="lineno"> 160 </span>    // Android Testing
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:143</span>: <span class="message">A newer version of androidx.test:runner than 1.6.2 is available: 1.7.0</span><br /><pre class="errorlines">
+<span class="lineno"> 140 </span>    androidTestImplementation("androidx.test.espresso:espresso-core:3.6.1")
+<span class="lineno"> 141 </span>    androidTestImplementation(platform("androidx.compose:compose-bom:2024.06.00"))
+<span class="lineno"> 142 </span>    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+<span class="caretline"><span class="lineno"> 143 </span>    androidTestImplementation(<span class="warning">"androidx.test:runner:1.6.2"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 144 </span>    androidTestImplementation("androidx.test:rules:1.6.1")
+<span class="lineno"> 145 </span>    androidTestImplementation("com.google.dagger:hilt-android-testing:2.51.1")
+<span class="lineno"> 146 </span>    androidTestImplementation("io.mockk:mockk-android:1.13.8")
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:161</span>: <span class="message">A newer version of androidx.test.ext:junit than 1.1.5 is available: 1.2.1</span><br /><pre class="errorlines">
-<span class="lineno"> 158 </span>    testImplementation("app.cash.turbine:turbine:1.0.0") // For Flow testing
-<span class="lineno"> 159 </span>    
-<span class="lineno"> 160 </span>    // Android Testing
-<span class="caretline"><span class="lineno"> 161 </span>    androidTestImplementation(<span class="warning">"androidx.test.ext:junit:1.1.5"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 162 </span>    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
-<span class="lineno"> 163 </span>    androidTestImplementation(platform("androidx.compose:compose-bom:2023.08.00"))
-<span class="lineno"> 164 </span>    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:144</span>: <span class="message">A newer version of androidx.test:rules than 1.6.1 is available: 1.7.0</span><br /><pre class="errorlines">
+<span class="lineno"> 141 </span>    androidTestImplementation(platform("androidx.compose:compose-bom:2024.06.00"))
+<span class="lineno"> 142 </span>    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
+<span class="lineno"> 143 </span>    androidTestImplementation("androidx.test:runner:1.6.2")
+<span class="caretline"><span class="lineno"> 144 </span>    androidTestImplementation(<span class="warning">"androidx.test:rules:1.6.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 145 </span>    androidTestImplementation("com.google.dagger:hilt-android-testing:2.51.1")
+<span class="lineno"> 146 </span>    androidTestImplementation("io.mockk:mockk-android:1.13.8")
+<span class="lineno"> 147 </span>    androidTestImplementation("androidx.tv:tv-foundation:1.0.0-alpha10")
 </pre>
 
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:162</span>: <span class="message">A newer version of androidx.test.espresso:espresso-core than 3.5.1 is available: 3.6.1</span><br /><pre class="errorlines">
-<span class="lineno"> 159 </span>    
-<span class="lineno"> 160 </span>    // Android Testing
-<span class="lineno"> 161 </span>    androidTestImplementation("androidx.test.ext:junit:1.1.5")
-<span class="caretline"><span class="lineno"> 162 </span>    androidTestImplementation(<span class="warning">"androidx.test.espresso:espresso-core:3.5.1"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 163 </span>    androidTestImplementation(platform("androidx.compose:compose-bom:2023.08.00"))
-<span class="lineno"> 164 </span>    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-<span class="lineno"> 165 </span>    androidTestImplementation("androidx.test:runner:1.5.2")
-</pre>
-
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:163</span>: <span class="message">A newer version of androidx.compose:compose-bom than 2023.08.00 is available: 2025.07.00</span><br /><pre class="errorlines">
-<span class="lineno"> 160 </span>    // Android Testing
-<span class="lineno"> 161 </span>    androidTestImplementation("androidx.test.ext:junit:1.1.5")
-<span class="lineno"> 162 </span>    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
-<span class="caretline"><span class="lineno"> 163 </span>    androidTestImplementation(<span class="warning">platform("androidx.compose:compose-bom:2023.08.00")</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 164 </span>    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-<span class="lineno"> 165 </span>    androidTestImplementation("androidx.test:runner:1.5.2")
-<span class="lineno"> 166 </span>    androidTestImplementation("androidx.test:rules:1.5.0")
-</pre>
-
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:165</span>: <span class="message">A newer version of androidx.test:runner than 1.5.2 is available: 1.6.2</span><br /><pre class="errorlines">
-<span class="lineno"> 162 </span>    androidTestImplementation("androidx.test.espresso:espresso-core:3.5.1")
-<span class="lineno"> 163 </span>    androidTestImplementation(platform("androidx.compose:compose-bom:2023.08.00"))
-<span class="lineno"> 164 </span>    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-<span class="caretline"><span class="lineno"> 165 </span>    androidTestImplementation(<span class="warning">"androidx.test:runner:1.5.2"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 166 </span>    androidTestImplementation("androidx.test:rules:1.5.0")
-<span class="lineno"> 167 </span>    androidTestImplementation("com.google.dagger:hilt-android-testing:2.48")
-<span class="lineno"> 168 </span>    androidTestImplementation("io.mockk:mockk-android:1.13.8")
-</pre>
-
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:166</span>: <span class="message">A newer version of androidx.test:rules than 1.5.0 is available: 1.6.1</span><br /><pre class="errorlines">
-<span class="lineno"> 163 </span>    androidTestImplementation(platform("androidx.compose:compose-bom:2023.08.00"))
-<span class="lineno"> 164 </span>    androidTestImplementation("androidx.compose.ui:ui-test-junit4")
-<span class="lineno"> 165 </span>    androidTestImplementation("androidx.test:runner:1.5.2")
-<span class="caretline"><span class="lineno"> 166 </span>    androidTestImplementation(<span class="warning">"androidx.test:rules:1.5.0"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 167 </span>    androidTestImplementation("com.google.dagger:hilt-android-testing:2.48")
-<span class="lineno"> 168 </span>    androidTestImplementation("io.mockk:mockk-android:1.13.8")
-<span class="lineno"> 169 </span>    androidTestImplementation("androidx.tv:tv-foundation:1.0.0-alpha10")
-</pre>
-
-<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:169</span>: <span class="message">A newer version of androidx.tv:tv-foundation than 1.0.0-alpha10 is available: 1.0.0-alpha12</span><br /><pre class="errorlines">
-<span class="lineno"> 166 </span>    androidTestImplementation("androidx.test:rules:1.5.0")
-<span class="lineno"> 167 </span>    androidTestImplementation("com.google.dagger:hilt-android-testing:2.48")
-<span class="lineno"> 168 </span>    androidTestImplementation("io.mockk:mockk-android:1.13.8")
-<span class="caretline"><span class="lineno"> 169 </span>    androidTestImplementation(<span class="warning">"androidx.tv:tv-foundation:1.0.0-alpha10"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 170 </span>    kaptAndroidTest("com.google.dagger:hilt-android-compiler:2.48")
-<span class="lineno"> 171 </span>    
-<span class="lineno"> 172 </span>    // Debug implementations
+<span class="location"><a href="../../build.gradle.kts">../../build.gradle.kts</a>:147</span>: <span class="message">A newer version of androidx.tv:tv-foundation than 1.0.0-alpha10 is available: 1.0.0-alpha12</span><br /><pre class="errorlines">
+<span class="lineno"> 144 </span>    androidTestImplementation("androidx.test:rules:1.6.1")
+<span class="lineno"> 145 </span>    androidTestImplementation("com.google.dagger:hilt-android-testing:2.51.1")
+<span class="lineno"> 146 </span>    androidTestImplementation("io.mockk:mockk-android:1.13.8")
+<span class="caretline"><span class="lineno"> 147 </span>    androidTestImplementation(<span class="warning">"androidx.tv:tv-foundation:1.0.0-alpha10"</span>)&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
+<span class="lineno"> 148 </span>    kspAndroidTest("com.google.dagger:hilt-android-compiler:2.51.1")
+<span class="lineno"> 149 </span>    
+<span class="lineno"> 150 </span>    // Debug implementations
 </pre>
 
 </div>
@@ -473,51 +429,6 @@ To suppress this error, use the issue id "GradleDependency" as explained in the 
 Explain</button><button class="mdl-button mdl-js-button mdl-js-ripple-effect" id="GradleDependencyCardLink" onclick="hideid('GradleDependencyCard');">
 Dismiss</button>            </div>
             </div>
-          </section><a name="DiscouragedApi"></a>
-<section class="section--center mdl-grid mdl-grid--no-spacing mdl-shadow--2dp" id="DiscouragedApiCard" style="display: block;">
-            <div class="mdl-card mdl-cell mdl-cell--12-col">
-  <div class="mdl-card__title">
-    <h2 class="mdl-card__title-text">Using discouraged APIs</h2>
-  </div>
-              <div class="mdl-card__supporting-text">
-<div class="issue">
-<div class="warningslist">
-<span class="location"><a href="../../src/main/AndroidManifest.xml">../../src/main/AndroidManifest.xml</a>:26</span>: <span class="message">Should not restrict activity to fixed orientation. This may not be suitable for different form factors, causing the app to be letterboxed.</span><br /><pre class="errorlines">
-<span class="lineno"> 23 </span>        <span class="tag">&lt;activity</span><span class="attribute">
-</span><span class="lineno"> 24 </span><span class="attribute">            </span><span class="prefix">android:</span><span class="attribute">name</span>=<span class="value">".MainActivity"</span>
-<span class="lineno"> 25 </span>            <span class="prefix">android:</span><span class="attribute">exported</span>=<span class="value">"true"</span>
-<span class="caretline"><span class="lineno"> 26 </span>            <span class="warning"><span class="prefix">android:</span><span class="attribute">screenOrientation</span>=<span class="value">"landscape"</span></span>>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span>
-<span class="lineno"> 27 </span>            <span class="tag">&lt;intent-filter></span>
-<span class="lineno"> 28 </span>                <span class="tag">&lt;action</span><span class="attribute"> </span><span class="prefix">android:</span><span class="attribute">name</span>=<span class="value">"android.intent.action.MAIN"</span> />
-<span class="lineno"> 29 </span>                <span class="tag">&lt;category</span><span class="attribute"> </span><span class="prefix">android:</span><span class="attribute">name</span>=<span class="value">"android.intent.category.LEANBACK_LAUNCHER"</span> />
-</pre>
-
-</div>
-<div class="metadata"><div class="explanation" id="explanationDiscouragedApi" style="display: none;">
-Discouraged APIs are allowed and are not deprecated, but they may be unfit for common use (e.g. due to slow performance or subtle behavior).<br/>To suppress this error, use the issue id "DiscouragedApi" as explained in the <a href="#SuppressInfo">Suppressing Warnings and Errors</a> section.<br/>
-<br/></div>
-</div>
-</div>
-<div class="chips">
-<span class="mdl-chip">
-    <span class="mdl-chip__text">DiscouragedApi</span>
-</span>
-<span class="mdl-chip">
-    <span class="mdl-chip__text">Correctness</span>
-</span>
-<span class="mdl-chip">
-    <span class="mdl-chip__text">Warning</span>
-</span>
-<span class="mdl-chip">
-    <span class="mdl-chip__text">Priority 2/10</span>
-</span>
-</div>
-              </div>
-              <div class="mdl-card__actions mdl-card--border">
-<button class="mdl-button mdl-js-button mdl-js-ripple-effect" id="explanationDiscouragedApiLink" onclick="reveal('explanationDiscouragedApi');">
-Explain</button><button class="mdl-button mdl-js-button mdl-js-ripple-effect" id="DiscouragedApiCardLink" onclick="hideid('DiscouragedApiCard');">
-Dismiss</button>            </div>
-            </div>
           </section>
 <a name="ExtraIssues"></a>
 <section class="section--center mdl-grid mdl-grid--no-spacing mdl-shadow--2dp" id="ExtraIssuesCard" style="display: block;">
@@ -535,7 +446,7 @@ only additional ones.)
 <div class="id">AutoboxingStateCreation<div class="issueSeparator"></div>
 </div>
 <div class="metadata"><div class="explanation">
-Calling <code>mutableStateOf&lt;T>()</code> when <code>T</code> is either backed by a primitive type on the JVM or is a value class results in a state implementation that requires all state values to be boxed. This usually causes an additional allocation for each state write, and adds some additional work to auto-unbox values when reading the value of the state. Instead, prefer to use a specialized primitive state implementation for <code>Int</code>, <code>Long</code>, <code>Float</code>, and <code>Double</code> when the state does not need to track null values and does not override the default <code>SnapshotMutationPolicy</code>.<br/><div class="vendor">
+Calling <code>mutableStateOf&lt;T>()</code> when <code>T</code> is either backed by a primitive type on the JVM or is a value class results in a state implementation that requires all state values to be boxed. This usually causes an additional allocation for each state write, and adds some additional work to auto-unbox values when reading the value of the state. Instead, prefer to use a specialized primitive state implementation for <code>Int</code>, <code>Long</code>, <code>Float</code>, and <code>Double</code> when the state does not need to track null values and does not override the default <code>SnapshotMutationPolicy</code>. See <code>mutableIntStateOf()</code>, <code>mutableLongStateOf()</code>, <code>mutableFloatStateOf()</code>, and <code>mutableDoubleStateOf()</code> for more information.<br/><div class="vendor">
 Vendor: Jetpack Compose<br/>
 Identifier: androidx.compose.runtime<br/>
 Feedback: <a href="https://issuetracker.google.com/issues/new?component=612128">https://issuetracker.google.com/issues/new?component=612128</a><br/>
@@ -548,7 +459,7 @@ Feedback: <a href="https://issuetracker.google.com/issues/new?component=612128">
 <div class="id">AutoboxingStateValueProperty<div class="issueSeparator"></div>
 </div>
 <div class="metadata"><div class="explanation">
-Avoid using the generic value accessor when using a State objects with a specialized types. Usages of the generic value property result in an unnecessary autoboxing operation whenever the state's value is read or written to. Use the specialized value accessor or property delegation to avoid unnecessary allocations.<br/><div class="vendor">
+Avoid using the generic <code>value</code> property when using a specialized State type. Reading or writing to the state's generic <code>value</code> property will result in an unnecessary autoboxing operation. Prefer the specialized value property (e.g. <code>intValue</code> for <code>MutableIntState</code>), or use property delegation to avoid unnecessary allocations.<br/><div class="vendor">
 Vendor: Jetpack Compose<br/>
 Identifier: androidx.compose.runtime<br/>
 Feedback: <a href="https://issuetracker.google.com/issues/new?component=612128">https://issuetracker.google.com/issues/new?component=612128</a><br/>
@@ -785,6 +696,21 @@ Feedback: <a href="https://issuetracker.google.com/issues/new?component=612128">
 </div>
 <div class="metadata"><div class="explanation">
 In order to use the ActivityResult APIs you must upgrade your                 Fragment version to 1.3.0. Previous versions of FragmentActivity                 failed to call super.onRequestPermissionsResult() and used invalid request codes<br/><div class="moreinfo">More info: <a href="https://developer.android.com/training/permissions/requesting#make-the-request">https://developer.android.com/training/permissions/requesting#make-the-request</a>
+</div><div class="vendor">
+Vendor: Android Open Source Project<br/>
+Identifier: androidx.activity<br/>
+Feedback: <a href="https://issuetracker.google.com/issues/new?component=527362">https://issuetracker.google.com/issues/new?component=527362</a><br/>
+</div>
+<br/>
+<br/></div>
+</div>
+</div>
+<div class="issue">
+<div class="id">InvalidUseOfOnBackPressed<div class="issueSeparator"></div>
+</div>
+<div class="metadata"><div class="explanation">
+You should not used OnBackPressedCallback for non-UI cases. If you<br/>
+                |add a callback, you have to handle back completely in the callback.<br/><div class="moreinfo">More info: <a href="https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture#ui-logic">https://developer.android.com/guide/navigation/custom-back/predictive-back-gesture#ui-logic</a>
 </div><div class="vendor">
 Vendor: Android Open Source Project<br/>
 Identifier: androidx.activity<br/>
@@ -1358,6 +1284,34 @@ AndroidX added new "require____()" versions of common "get___()" APIs, such as g
 Vendor: Android Open Source Project<br/>
 Identifier: androidx.fragment<br/>
 Feedback: <a href="https://issuetracker.google.com/issues/new?component=460964">https://issuetracker.google.com/issues/new?component=460964</a><br/>
+</div>
+<br/>
+<br/></div>
+</div>
+</div>
+<div class="issue">
+<div class="id">UsingMaterialAndMaterial3Libraries<div class="issueSeparator"></div>
+</div>
+<div class="metadata"><div class="explanation">
+material and material3 are separate design system libraries that are incompatible with each other, as they have their own distinct theming systems. Using components from both libraries concurrently can cause issues: for example material components will not pick up the correct content color from a material3 container, and vice versa.<br/><div class="vendor">
+Vendor: Jetpack Compose<br/>
+Identifier: androidx.compose.material3<br/>
+Feedback: <a href="https://issuetracker.google.com/issues/new?component=612128">https://issuetracker.google.com/issues/new?component=612128</a><br/>
+</div>
+<br/>
+<br/></div>
+</div>
+</div>
+<div class="issue">
+<div class="id">WrongRequiresOptIn<div class="issueSeparator"></div>
+</div>
+<div class="metadata"><div class="explanation">
+Experimental features defined in Kotlin source code must be annotated with the Kotlin<br/>
+<code>@RequiresOptIn</code> annotation. Using <code>androidx.annotation.RequiresOptIn</code> will prevent the<br/>
+Kotlin compiler from enforcing its opt-in policies.<br/><div class="vendor">
+Vendor: Android Open Source Project<br/>
+Identifier: androidx.annotation.experimental<br/>
+Feedback: <a href="https://issuetracker.google.com/issues/new?component=459778">https://issuetracker.google.com/issues/new?component=459778</a><br/>
 </div>
 <br/>
 <br/></div>

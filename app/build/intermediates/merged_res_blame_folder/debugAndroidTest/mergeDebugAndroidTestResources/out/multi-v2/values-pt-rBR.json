@@ -4,24 +4,7 @@
             "outputFile": "com.newsapp.tv.test.app-mergeDebugAndroidTestResources-40:/values-pt-rBR/values-pt-rBR.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\born2\\.gradle\\caches\\transforms-4\\7e82a2ccfe460ea27bec45c85bdd7a6f\\transformed\\foundation-release\\res\\values-pt-rBR\\values-pt-rBR.xml",
-                    "from": {
-                        "startLines": "2,3",
-                        "startColumns": "4,4",
-                        "startOffsets": "55,138",
-                        "endColumns": "82,84",
-                        "endOffsets": "133,218"
-                    },
-                    "to": {
-                        "startLines": "27,28",
-                        "startColumns": "4,4",
-                        "startOffsets": "2410,2493",
-                        "endColumns": "82,84",
-                        "endOffsets": "2488,2573"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\born2\\.gradle\\caches\\transforms-4\\be5f5d52a314f4d9446637f627e85027\\transformed\\ui-release\\res\\values-pt-rBR\\values-pt-rBR.xml",
+                    "source": "C:\\Users\\born2\\.gradle\\caches\\transforms-4\\cc92401017c7565b541d628998d09d11\\transformed\\ui-release\\res\\values-pt-rBR\\values-pt-rBR.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -38,7 +21,24 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\born2\\.gradle\\caches\\transforms-4\\1a4c36ee8e6733bdc0e3220715c24624\\transformed\\core-1.12.0\\res\\values-pt-rBR\\values-pt-rBR.xml",
+                    "source": "C:\\Users\\born2\\.gradle\\caches\\transforms-4\\292c6abf51f2d6fdfa6c9f1e4a790941\\transformed\\foundation-release\\res\\values-pt-rBR\\values-pt-rBR.xml",
+                    "from": {
+                        "startLines": "2,3",
+                        "startColumns": "4,4",
+                        "startOffsets": "55,138",
+                        "endColumns": "82,84",
+                        "endOffsets": "133,218"
+                    },
+                    "to": {
+                        "startLines": "27,28",
+                        "startColumns": "4,4",
+                        "startOffsets": "2410,2493",
+                        "endColumns": "82,84",
+                        "endOffsets": "2488,2573"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\born2\\.gradle\\caches\\transforms-4\\caefe3e95cdd1d9d3420f95753821fa1\\transformed\\core-1.13.1\\res\\values-pt-rBR\\values-pt-rBR.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9",
                         "startColumns": "4,4,4,4,4,4,4,4",

@@ -14,8 +14,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.tv.material3.ExperimentalTvMaterial3Api
-import androidx.tv.material3.Text
+import androidx.tv.material3.*
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Settings
 import com.newsapp.tv.data.model.NewsCategory
 import com.newsapp.tv.ui.NewsUiState
 import kotlinx.coroutines.delay
@@ -42,31 +43,12 @@ fun NewsScreen(
     uiState: NewsUiState,
     onNextNews: () -> Unit,
     onPreviousNews: () -> Unit,
+    onSettingsClick: () -> Unit,
     modifier: Modifier = Modifier
-) { // Helper function to get a modern background color based on news category
-    fun getModernBackgroundColor(index: Int, category: NewsCategory?): Color {
-        // Simple logic: cycle through colors, or use category-specific if defined
-        // More sophisticated logic could be implemented here (e.g., hash-based)
-        return when (category) {
-            NewsCategory.TECH -> modernBackgroundColors[4] // Sky 700
-            NewsCategory.SPORTS -> modernBackgroundColors[6]     // Emerald 600
-            NewsCategory.BUSINESS -> modernBackgroundColors[2]   // Slate 700
-            NewsCategory.TOP_NEWS -> modernBackgroundColors[8]   // Red 500
-            else -> modernBackgroundColors[index % modernBackgroundColors.size]
-        }
-    }
-
-    // Helper: pick a random color, avoiding repetition
-    fun getNewColor(current: Color, palette: List<Color>): Color {
-        return palette.filterNot { it == current }.random()
-    }
-
+) {
     // Holds the current target background color
-    var backgroundColorTarget by remember(uiState.currentNews?.category) {
-        mutableStateOf(
-            getModernBackgroundColor(1, uiState.currentNews?.category)
-        )
-    }
+    var backgroundColorTarget by remember { mutableStateOf(modernBackgroundColors[0]) }
+    var colorIndex by remember { mutableIntStateOf(0) }
 
     // Smooth animated background color
     val backgroundColor by animateColorAsState(
@@ -86,7 +68,8 @@ fun NewsScreen(
     LaunchedEffect(Unit) {
         while (true) {
             delay(4000)
-            backgroundColorTarget = getNewColor(backgroundColorTarget, modernBackgroundColors)
+            colorIndex = (colorIndex + 1) % modernBackgroundColors.size
+            backgroundColorTarget = modernBackgroundColors[colorIndex]
         }
     }
 
@@ -111,21 +94,35 @@ fun NewsScreen(
         modifier = modifier
             .fillMaxSize()
             .background(backgroundColor)
-            .animateContentSize(),
-        contentAlignment = Alignment.Center
+            .animateContentSize()
     ) {
+        // Settings icon in top right corner
+        IconButton(
+            onClick = onSettingsClick,
+            modifier = Modifier
+                .align(Alignment.TopEnd)
+                .padding(16.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.Settings,
+                contentDescription = "Settings",
+                tint = textColor
+            )
+        }
+        
         // News content area
         Column(
             modifier = Modifier
                 .fillMaxWidth(0.85f)
-                .padding(horizontal = 32.dp, vertical = 48.dp),
+                .padding(horizontal = 32.dp, vertical = 48.dp)
+                .align(Alignment.Center),
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
             AnimatedContent(
                 targetState = uiState.currentNews,
                 transitionSpec = {
-                    slideInHorizontally { it } + fadeIn() with
+                    slideInHorizontally { it } + fadeIn() togetherWith
                             slideOutHorizontally { -it } + fadeOut()
                 },
                 label = "newsContent"
@@ -206,4 +203,3 @@ fun NewsScreen(
         }
     }
 }
-

@@ -4,7 +4,24 @@
             "outputFile": "com.newsapp.tv.test.app-mergeDebugAndroidTestResources-40:/values-fr/values-fr.xml",
             "map": [
                 {
-                    "source": "C:\\Users\\born2\\.gradle\\caches\\transforms-4\\be5f5d52a314f4d9446637f627e85027\\transformed\\ui-release\\res\\values-fr\\values-fr.xml",
+                    "source": "C:\\Users\\born2\\.gradle\\caches\\transforms-4\\caefe3e95cdd1d9d3420f95753821fa1\\transformed\\core-1.13.1\\res\\values-fr\\values-fr.xml",
+                    "from": {
+                        "startLines": "2,3,4,5,6,7,8,9",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "55,153,255,354,456,560,664,782",
+                        "endColumns": "97,101,98,101,103,103,117,100",
+                        "endOffsets": "148,250,349,451,555,659,777,878"
+                    },
+                    "to": {
+                        "startLines": "2,3,4,5,6,7,8,23",
+                        "startColumns": "4,4,4,4,4,4,4,4",
+                        "startOffsets": "105,203,305,404,506,610,714,2037",
+                        "endColumns": "97,101,98,101,103,103,117,100",
+                        "endOffsets": "198,300,399,501,605,709,827,2133"
+                    }
+                },
+                {
+                    "source": "C:\\Users\\born2\\.gradle\\caches\\transforms-4\\cc92401017c7565b541d628998d09d11\\transformed\\ui-release\\res\\values-fr\\values-fr.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4,4",
@@ -21,7 +38,7 @@
                     }
                 },
                 {
-                    "source": "C:\\Users\\born2\\.gradle\\caches\\transforms-4\\7e82a2ccfe460ea27bec45c85bdd7a6f\\transformed\\foundation-release\\res\\values-fr\\values-fr.xml",
+                    "source": "C:\\Users\\born2\\.gradle\\caches\\transforms-4\\292c6abf51f2d6fdfa6c9f1e4a790941\\transformed\\foundation-release\\res\\values-fr\\values-fr.xml",
                     "from": {
                         "startLines": "2,3",
                         "startColumns": "4,4",
@@ -35,23 +52,6 @@
                         "startOffsets": "2407,2496",
                         "endColumns": "88,94",
                         "endOffsets": "2491,2586"
-                    }
-                },
-                {
-                    "source": "C:\\Users\\born2\\.gradle\\caches\\transforms-4\\1a4c36ee8e6733bdc0e3220715c24624\\transformed\\core-1.12.0\\res\\values-fr\\values-fr.xml",
-                    "from": {
-                        "startLines": "2,3,4,5,6,7,8,9",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "55,153,255,354,456,560,664,782",
-                        "endColumns": "97,101,98,101,103,103,117,100",
-                        "endOffsets": "148,250,349,451,555,659,777,878"
-                    },
-                    "to": {
-                        "startLines": "2,3,4,5,6,7,8,23",
-                        "startColumns": "4,4,4,4,4,4,4,4",
-                        "startOffsets": "105,203,305,404,506,610,714,2037",
-                        "endColumns": "97,101,98,101,103,103,117,100",
-                        "endOffsets": "198,300,399,501,605,709,827,2133"
                     }
                 }
             ]

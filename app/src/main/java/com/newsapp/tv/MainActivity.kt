@@ -58,13 +58,21 @@ class MainActivity : ComponentActivity() {
                             },
                             onAddRssFeed = { url, category, region ->
                                 viewModel.addRssFeed(url, category, region)
-                            }
+                            },
+                            onRemoveRssFeed = { url ->
+                                viewModel.removeRssFeed(url)
+                            },
+                            onUpdateRssFeed = { feed ->
+                                viewModel.updateRssFeed(feed)
+                            },
+                            allFeeds = uiState.allRssFeeds
                         )
                     } else {
                         NewsScreen(
                             uiState = uiState,
                             onNextNews = { viewModel.nextNews() },
-                            onPreviousNews = { viewModel.previousNews() }
+                            onPreviousNews = { viewModel.previousNews() },
+                            onSettingsClick = { showSettings = true }
                         )
                     }
                 }
